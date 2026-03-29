@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const deleteButton = document.querySelector('#btnDelete');
   const saveButton = document.querySelector('#btnSave');
 
-  // Load users initially
+  // Load users
   generateUserList(userData, stocksData);
 
   // DELETE USER
@@ -51,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function generateUserList(users, stocks) {
   const userList = document.querySelector('.user-list');
 
-  // clear old list
   userList.innerHTML = '';
 
   users.map(({ user, id }) => {
@@ -61,7 +60,6 @@ function generateUserList(users, stocks) {
     userList.appendChild(listItem);
   });
 
-  // click event (event delegation)
   userList.addEventListener('click', (event) => {
     handleUserListClick(event, users, stocks);
   });
@@ -100,7 +98,6 @@ function renderPortfolio(user, stocks) {
 
   const portfolioDetails = document.querySelector('.portfolio-list');
 
-  // clear previous
   portfolioDetails.innerHTML = '';
 
   portfolio.map(({ symbol, owned }) => {
@@ -120,7 +117,6 @@ function renderPortfolio(user, stocks) {
     portfolioDetails.appendChild(actionEl);
   });
 
-  // handle View button click
   portfolioDetails.addEventListener('click', (event) => {
     if (event.target.tagName === 'BUTTON') {
       viewStock(event.target.id, stocks);
@@ -141,7 +137,12 @@ function viewStock(symbol, stocks) {
   document.querySelector('#stockIndustry').textContent = stock.subIndustry;
   document.querySelector('#stockAddress').textContent = stock.address;
 
-  document.querySelector('#logo').src = `logos/${symbol}.svg`;
+  // ✅ FIXED LOGO PATH (absolute path)
+  const logo = document.querySelector('#logo');
+  logo.src = `/logos/${symbol}.svg`;
+
+  // fallback if logo missing
+  logo.onerror = () => {
+    logo.src = '/logos/AAPL.svg';
+  };
 }
-
-
